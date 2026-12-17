@@ -1,48 +1,89 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="EFESTO – crea mappe mentali libere, colorate e stampabili.">
+<meta name="description" content="EFESTO – crea mappe mentali libere, colorate e stampabili. Le mappe restano nel tuo browser.">
 <meta name="theme-color" content="#f5f5f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>EFESTO</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head><body>
-<div id="cv"><svg id="sv"><g id="vp"></g></svg>
- <div class="float gl" id="tb" style="display:none">
-  <div class="row"><select id="t-font" title="Carattere"></select><select id="t-size" title="Dimensione del testo"></select>
-   <div class="sg"><button id="t-b" title="Grassetto (Ctrl+B)"><b>B</b></button><button id="t-i" title="Corsivo (Ctrl+I)"><i style="font-family:Georgia,serif">I</i></button><button id="t-u" title="Sottolineato (Ctrl+U)"><u>U</u></button></div>
-   <div class="sg"><button id="t-al" title="Allinea a sinistra"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 7h8M2 11h12M2 15h7"/></svg></button><button id="t-ac" title="Centra"><svg viewBox="0 0 16 16"><path d="M2 3h12M4 7h8M2 11h12M5 15h6"/></svg></button><button id="t-ar" title="Allinea a destra"><svg viewBox="0 0 16 16"><path d="M2 3h12M6 7h8M2 11h12M7 15h7"/></svg></button></div></div>
-  <div class="row"><span id="sws" style="display:flex;align-items:center;gap:6px"></span><input type="color" id="cc" title="Colore personalizzato"></div>
+<div id="cv"><svg id="sv" role="application" aria-label="Area della mappa mentale"><g id="vp"></g></svg>
+ <div class="float gl" id="tb" role="toolbar" aria-label="Formattazione del ramo selezionato" style="display:none">
+  <div class="row"><select id="t-font" title="Carattere" aria-label="Carattere"></select><select id="t-size" title="Dimensione del testo" aria-label="Dimensione del testo"></select>
+   <div class="sg"><button id="t-b" title="Grassetto (Ctrl+B)" aria-label="Grassetto"><b>B</b></button><button id="t-i" title="Corsivo (Ctrl+I)" aria-label="Corsivo"><i style="font-family:Georgia,serif">I</i></button><button id="t-u" title="Sottolineato (Ctrl+U)" aria-label="Sottolineato"><u>U</u></button></div>
+   <div class="sg"><button id="t-al" title="Allinea a sinistra" aria-label="Allinea a sinistra"><svg viewBox="0 0 16 16"><path d="M2 3h12M2 7h8M2 11h12M2 15h7"/></svg></button><button id="t-ac" title="Centra il testo" aria-label="Centra il testo"><svg viewBox="0 0 16 16"><path d="M2 3h12M4 7h8M2 11h12M5 15h6"/></svg></button><button id="t-ar" title="Allinea a destra" aria-label="Allinea a destra"><svg viewBox="0 0 16 16"><path d="M2 3h12M6 7h8M2 11h12M7 15h7"/></svg></button></div></div>
+  <div class="row"><span id="sws" style="display:flex;align-items:center;gap:6px"></span><input type="color" id="cc" title="Colore personalizzato" aria-label="Colore personalizzato"></div>
   <div class="row">
-   <button id="t-ed" title="Modifica testo"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z"/></svg></button>
-   <button id="t-sh" title="Cambia forma"></button>
-   <button id="t-im" title="Aggiungi immagine"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg></button>
-   <button id="t-rm" title="Togli immagine"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M5 4l14 16"/></svg></button>
-   <button id="t-lk" title="Sposta il collegamento su un altro ramo"><svg viewBox="0 0 24 24"><path d="M10 14l4-4"/><path d="M11.5 7l1-1a3.5 3.5 0 0 1 5 5l-1 1M12.5 17l-1 1a3.5 3.5 0 0 1-5-5l1-1"/></svg></button>
-   <button id="t-au" title="Dimensione automatica" style="display:none"><svg viewBox="0 0 24 24"><path d="M8 4H4v4M16 20h4v-4M4 4l6 6M20 20l-6-6"/></svg></button>
-   <button id="t-del" title="Elimina ramo" class="danger"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12M10 11v6M14 11v6"/></svg></button>
+   <button id="t-ed" title="Modifica testo" aria-label="Modifica testo"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z"/></svg></button>
+   <button id="t-sh" title="Cambia forma" aria-label="Cambia forma"></button>
+   <button id="t-dup" title="Duplica ramo (Ctrl+D)" aria-label="Duplica ramo"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg></button>
+   <button id="t-im" title="Aggiungi immagine" aria-label="Aggiungi immagine"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg></button>
+   <button id="t-rm" title="Togli immagine" aria-label="Togli immagine"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M5 4l14 16"/></svg></button>
+   <button id="t-lk" title="Sposta il collegamento su un altro ramo" aria-label="Sposta il collegamento su un altro ramo"><svg viewBox="0 0 24 24"><path d="M10 14l4-4"/><path d="M11.5 7l1-1a3.5 3.5 0 0 1 5 5l-1 1M12.5 17l-1 1a3.5 3.5 0 0 1-5-5l1-1"/></svg></button>
+   <button id="t-elt" title="Testo sul collegamento" aria-label="Testo sul collegamento"><svg viewBox="0 0 24 24"><path d="M3 19C8 19 9 6 14 6"/><rect x="12.5" y="3.5" width="8.5" height="6" rx="3"/><path d="M15 6.5h3.5"/></svg></button>
+   <button id="t-au" title="Dimensione automatica" aria-label="Dimensione automatica" style="display:none"><svg viewBox="0 0 24 24"><path d="M8 4H4v4M16 20h4v-4M4 4l6 6M20 20l-6-6"/></svg></button>
+   <button id="t-del" title="Elimina ramo" aria-label="Elimina ramo" class="danger"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12M10 11v6M14 11v6"/></svg></button>
   </div>
  </div>
 </div>
-<aside id="dr" class="gl"><div class="dh"><h2>Mappe</h2><button class="ib" id="nw" title="Nuova mappa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><div id="ml"></div>
- <button class="lnk" id="imp">Importa mappa…</button><small>Le mappe si salvano da sole in questo browser. Per un backup o per aprirle altrove usa Esporta › JSON.</small></aside>
+<aside id="dr" class="gl" aria-label="Le mie mappe" aria-hidden="true" inert><div class="dh"><h2>Mappe</h2><button class="ib" id="nw" title="Nuova mappa" aria-label="Nuova mappa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+ <input id="mq" type="search" placeholder="Cerca una mappa…" aria-label="Cerca una mappa">
+ <div id="ml"></div>
+ <button class="lnk" id="imp">Importa mappa…</button>
+ <small>Le mappe si salvano da sole in questo browser. Per un backup o per aprirle altrove usa Esporta › JSON.</small>
+ <button class="lnk" id="cred">Crediti, privacy e licenze</button></aside>
 <div id="top">
- <div class="gl lt"><button class="ib" id="bm" title="Le mie mappe"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></svg></button>
-  <div class="logo"><i><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 1.8 1.8 2C10.5 8 11 5.5 12 3z" fill="#fff" stroke="none"/></svg></i><span>EFESTO</span></div></div>
- <input id="nm" placeholder="Senza titolo" aria-label="Nome della mappa">
- <div class="gl rt"><button class="ib" id="ex" title="Esporta e stampa"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H6.2A2.2 2.2 0 0 0 4 12.7v5.1A2.2 2.2 0 0 0 6.2 20h11.6a2.2 2.2 0 0 0 2.2-2.2v-5.1a2.2 2.2 0 0 0-2.2-2.2H16"/></svg></button></div>
+ <div class="gl lt"><button class="ib" id="bm" title="Le mie mappe" aria-label="Le mie mappe" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></svg></button>
+  <div class="logo"><i aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#lg)"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M36 24V76"/><path d="M36 24H68"/><path d="M36 50H60"/><path d="M36 76H68"/></g><circle cx="36" cy="24" r="8" fill="#64d2ff" stroke="#fff" stroke-width="3"/><circle cx="36" cy="76" r="8" fill="#ff375f" stroke="#fff" stroke-width="3"/><circle cx="36" cy="50" r="10" fill="#fff"/><circle cx="36" cy="50" r="4.5" fill="#0a84ff"/><circle cx="71" cy="24" r="8.5" fill="#ff9f0a" stroke="#fff" stroke-width="3"/><circle cx="63" cy="50" r="8.5" fill="#30d158" stroke="#fff" stroke-width="3"/><circle cx="71" cy="76" r="8.5" fill="#ffd60a" stroke="#fff" stroke-width="3"/></svg></i><span>EFESTO</span></div></div>
+ <div id="nmw"><input id="nm" placeholder="Senza titolo" aria-label="Nome della mappa" maxlength="100" title="Nome della mappa (massimo 100 caratteri)"><span id="nmc" aria-hidden="true"></span></div>
+ <div class="gl rt"><button class="ib" id="help" title="Aiuto e scorciatoie" aria-label="Aiuto e scorciatoie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17.2" r=".4" fill="currentColor"/></svg></button><button class="ib" id="ex" title="Esporta e stampa" aria-label="Esporta e stampa"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M8 10.5H6.2A2.2 2.2 0 0 0 4 12.7v5.1A2.2 2.2 0 0 0 6.2 20h11.6a2.2 2.2 0 0 0 2.2-2.2v-5.1a2.2 2.2 0 0 0-2.2-2.2H16"/></svg></button></div>
 </div>
-<div class="float gl" id="bl"><button class="ib" id="un" title="Annulla"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ib" id="zo" title="Riduci"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="fit" title="Centra"><svg viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg></button><button class="ib" id="zi" title="Ingrandisci"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-<div id="fab"><span id="lb" class="gl"></span><button id="ac" title="Aggiungi un ramo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-<div class="scrim" id="xs"><div class="sheet" role="dialog" aria-label="Esporta">
+<div class="float gl" id="bl"><button class="ib" id="un" title="Annulla (Ctrl+Z)" aria-label="Annulla" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ib" id="re" title="Ripeti (Ctrl+Y)" aria-label="Ripeti" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><span class="sep"></span><button class="ib" id="zo" title="Riduci" aria-label="Riduci"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span id="zp" title="Livello di zoom">100%</span><button class="ib" id="fit" title="Adatta la mappa allo schermo" aria-label="Adatta la mappa allo schermo"><svg viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg></button><button class="ib" id="zi" title="Ingrandisci" aria-label="Ingrandisci"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div id="fab"><span id="lb" class="gl"></span><button id="ac" title="Aggiungi un ramo" aria-label="Aggiungi un ramo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div id="ctx" class="gl" role="menu" aria-label="Azioni sul ramo" hidden></div>
+<div class="scrim" id="xs"><div class="sheet" role="dialog" aria-modal="true" aria-label="Esporta">
  <div class="sh-h"><b>Esporta</b><button class="ib" id="xc" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div id="pv" class="pv"></div><div id="pi" class="pinfo"></div>
  <div class="seg" id="fm"></div><div class="grp" id="op"></div>
  <div class="sh-f"><button class="ghost" id="xp">Stampa</button><span style="flex:1"></span><button class="ghost" id="xcp">Copia</button><button class="ghost" id="xsh">Condividi</button><button class="cta" id="xd">Scarica</button></div>
 </div></div>
-<div id="pa"></div><div id="ts"></div>
-<input type="file" id="fi" accept="image/*" hidden><input type="file" id="fj" accept=".json,application/json" hidden>
+<dialog id="dlg-help" aria-labelledby="dlg-help-t"><div class="dlg-in">
+ <div class="sh-h"><b id="dlg-help-t">Aiuto e scorciatoie</b><button class="ib dlg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <ul class="keys">
+  <li><kbd>Tab</kbd> nuovo ramo sotto quello selezionato</li>
+  <li><kbd>Invio</kbd> nuovo ramo allo stesso livello</li>
+  <li><kbd>F2</kbd> o <kbd>Spazio</kbd> modifica il testo · <kbd>Maiusc+Invio</kbd> va a capo mentre scrivi</li>
+  <li><kbd>←</kbd> ramo padre · <kbd>→</kbd> primo ramo figlio · <kbd>↑</kbd><kbd>↓</kbd> rami fratelli</li>
+  <li><kbd>Canc</kbd> elimina il ramo (con conferma se ha rami sotto)</li>
+  <li><kbd>Ctrl+Z</kbd> annulla · <kbd>Ctrl+Y</kbd> ripeti · <kbd>Ctrl+S</kbd> salva subito</li>
+  <li><kbd>Ctrl+D</kbd> duplica il ramo · <kbd>Ctrl+C</kbd>/<kbd>Ctrl+V</kbd> copia e incolla un ramo</li>
+  <li><kbd>Ctrl+B</kbd>/<kbd>Ctrl+I</kbd>/<kbd>Ctrl+U</kbd> grassetto, corsivo, sottolineato</li>
+  <li><kbd>Esc</kbd> annulla l'azione in corso o deseleziona</li>
+ </ul>
+ <p>Con il mouse: doppio clic su un ramo per modificarlo, doppio clic su un collegamento per scriverci una parola (causa, esempio…), tasto destro per il menu delle azioni, trascina un ramo sopra un altro per spostare il collegamento, rotella per lo zoom. Su touch: doppio tocco per modificare, pizzica per lo zoom.</p>
+</div></dialog>
+<dialog id="dlg-cred" aria-labelledby="dlg-cred-t"><div class="dlg-in">
+ <div class="sh-h"><b id="dlg-cred-t">Crediti, privacy e licenze</b><button class="ib dlg-x" aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p><b>EFESTO</b> © 2026 Lorenzo Camporesi. Tutti i diritti riservati sul codice del sito.</p>
+ <h3>Privacy</h3>
+ <p>Le tue mappe restano <b>nel tuo browser</b> (archiviazione locale, <i>localStorage</i>): EFESTO non ha account, non usa cookie, non fa tracciamento e non invia le mappe a nessun server. Le impostazioni di esportazione e la cronologia Annulla/Ripeti sono salvate allo stesso modo, solo sul tuo dispositivo.</p>
+ <p>Il sito è ospitato su GitHub Pages: come ogni hosting, il fornitore può registrare dati tecnici di connessione (per esempio indirizzo IP e tipo di browser) secondo le proprie regole, per far funzionare e proteggere il servizio.</p>
+ <p>Per cancellare i tuoi dati: elimina le mappe dall'elenco, oppure cancella i dati del sito dalle impostazioni del browser. Attenzione: in entrambi i casi le mappe eliminate non si possono recuperare, se non da un backup JSON esportato prima.</p>
+ <p>Sei responsabile dei contenuti che inserisci nelle mappe e di quelli che condividi o pubblichi esportandoli (testi, immagini e dati di altre persone compresi).</p>
+ <h3>Font e licenze</h3>
+ <p>I caratteri accessibili inclusi nel sito sono distribuiti con licenza <b>SIL Open Font License 1.1</b>:</p>
+ <ul>
+  <li>Lexend — <a href="fonts/LICENSE-lexend.txt" target="_blank" rel="noopener">testo della licenza</a></li>
+  <li>Atkinson Hyperlegible — <a href="fonts/LICENSE-atkinson.txt" target="_blank" rel="noopener">testo della licenza</a></li>
+  <li>OpenDyslexic — <a href="fonts/LICENSE-opendyslexic.txt" target="_blank" rel="noopener">testo della licenza</a></li>
+ </ul>
+ <p>Quando esporti una mappa in PNG, PDF o SVG, il carattere scelto può essere incorporato nel file esportato, come consentito dalla licenza OFL.</p>
+</div></dialog>
+<div id="pa"></div><div id="ts" role="status"></div>
+<input type="file" id="fi" accept="image/png,image/jpeg,image/gif,image/webp" hidden><input type="file" id="fj" accept=".json,application/json" hidden>
 <script src="js/core.js"></script>
 <script src="js/render.js"></script>
 <script src="js/storage.js"></script>
